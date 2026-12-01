@@ -12,5 +12,7 @@ jobs:
           node-version: '22'
           cache: npm
       - run: npm ci
+      - name: Auditoría de vulnerabilidades en dependencias NPM (npm audit)
+        run: npm audit --omit=dev --audit-level=high
       - run: npm run build
       - run: docker build -t web-check .
